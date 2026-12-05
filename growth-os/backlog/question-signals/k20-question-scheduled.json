@@ -1,16 +1,17 @@
 {
   "schema_version": "1",
   "engine_version": 19,
-  "canonical_intent_id": "question-intent-46edc5b22224b169",
-  "product_id": 135130,
+  "canonical_intent_id": "question-intent-8e245de0f5c9985f",
+  "product_id": 140595,
   "family": "fitting",
-  "intent": "compatibility",
+  "intent": "installer_advice",
   "scenario_dimensions": {
+    "water": true,
     "installation_state": true
   },
   "potential_article_gap": false,
   "potential_hub_gap": false,
-  "compatibility_gap": true,
+  "compatibility_gap": false,
   "evidence_classification": "synthetic_editorial_question_generator_not_customer_evidence",
   "contains_personal_data": false,
   "source_result": "k20-question-scheduled.json"
