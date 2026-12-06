@@ -1,16 +1,17 @@
 {
   "schema_version": "1",
   "engine_version": 19,
-  "canonical_intent_id": "question-intent-8b577f40bfd6fa53",
-  "product_id": 141471,
-  "family": "fitting",
-  "intent": "logistics",
+  "canonical_intent_id": "question-intent-27ff9d24b8cea9b4",
+  "product_id": 135856,
+  "family": "pipe",
+  "intent": "calculation_inputs",
   "scenario_dimensions": {
     "pressure": true,
-    "logistics": true,
-    "province_or_climate": "ساری"
+    "flow": true,
+    "elevation": true,
+    "crop": "سیر"
   },
-  "potential_article_gap": false,
+  "potential_article_gap": true,
   "potential_hub_gap": false,
   "compatibility_gap": false,
   "evidence_classification": "synthetic_editorial_question_generator_not_customer_evidence",
