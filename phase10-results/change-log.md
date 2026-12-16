@@ -771,3 +771,11 @@
   - google_generative_ai: external_report_required
   - bing_ai_performance: external_report_required
 
+## 2026-12-16T13:42:25.304441+00:00
+- Status: PASS_GUARDED_EXTERNAL_REPORT_GAPS
+- Baseline: phase10-ops/baseline-20261001.json
+- Public checks: 5/5 HTTP 200
+- External measurement blockers: 2
+  - google_generative_ai: external_report_required
+  - bing_ai_performance: external_report_required
+
