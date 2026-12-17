@@ -1,18 +1,16 @@
 {
   "schema_version": "1",
   "engine_version": 19,
-  "canonical_intent_id": "question-intent-a0259342d15847b6",
-  "product_id": 135142,
+  "canonical_intent_id": "question-intent-2f56abf50dac6c4e",
+  "product_id": 140462,
   "family": "fitting",
-  "intent": "logistics",
+  "intent": "compatibility",
   "scenario_dimensions": {
-    "pressure": true,
-    "logistics": true,
-    "province_or_climate": "سنندج"
+    "installation_state": true
   },
   "potential_article_gap": false,
   "potential_hub_gap": false,
-  "compatibility_gap": false,
+  "compatibility_gap": true,
   "evidence_classification": "synthetic_editorial_question_generator_not_customer_evidence",
   "contains_personal_data": false,
   "source_result": "k20-question-scheduled.json"
