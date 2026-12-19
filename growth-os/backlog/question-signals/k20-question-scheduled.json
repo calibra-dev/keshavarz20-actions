@@ -1,14 +1,15 @@
 {
   "schema_version": "1",
   "engine_version": 19,
-  "canonical_intent_id": "question-intent-8d66288891670169",
-  "product_id": 136258,
-  "family": "seed",
-  "intent": "cultivation_fit",
+  "canonical_intent_id": "question-intent-e600e64370994fce",
+  "product_id": 140840,
+  "family": "fertilizer",
+  "intent": "suitability",
   "scenario_dimensions": {
-    "crop": "به"
+    "area": true,
+    "crop": "سویا"
   },
-  "potential_article_gap": false,
+  "potential_article_gap": true,
   "potential_hub_gap": false,
   "compatibility_gap": false,
   "evidence_classification": "synthetic_editorial_question_generator_not_customer_evidence",
