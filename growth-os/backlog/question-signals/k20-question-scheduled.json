@@ -1,12 +1,14 @@
 {
   "schema_version": "1",
   "engine_version": 19,
-  "canonical_intent_id": "question-intent-1a3bdbaf809e08d0",
-  "product_id": 142790,
-  "family": "fertilizer",
-  "intent": "season",
-  "scenario_dimensions": {},
-  "potential_article_gap": false,
+  "canonical_intent_id": "question-intent-152d2f54624fb4a2",
+  "product_id": 143032,
+  "family": "power_equipment",
+  "intent": "total_cost",
+  "scenario_dimensions": {
+    "pressure": true
+  },
+  "potential_article_gap": true,
   "potential_hub_gap": false,
   "compatibility_gap": false,
   "evidence_classification": "synthetic_editorial_question_generator_not_customer_evidence",
