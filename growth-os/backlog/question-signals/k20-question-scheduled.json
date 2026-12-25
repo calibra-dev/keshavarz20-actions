@@ -1,11 +1,16 @@
 {
   "schema_version": "1",
   "engine_version": 19,
-  "canonical_intent_id": "question-intent-2c241cd46429b171",
-  "product_id": 142029,
-  "family": "fertilizer",
-  "intent": "climate",
-  "scenario_dimensions": {},
+  "canonical_intent_id": "question-intent-261a64e5eb1239d4",
+  "product_id": 141523,
+  "family": "sprinkler",
+  "intent": "logistics",
+  "scenario_dimensions": {
+    "pressure": true,
+    "logistics": true,
+    "crop": "آلو",
+    "province_or_climate": "رشت"
+  },
   "potential_article_gap": false,
   "potential_hub_gap": false,
   "compatibility_gap": false,
