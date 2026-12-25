@@ -1,14 +1,15 @@
 {
   "schema_version": "1",
   "engine_version": 19,
-  "canonical_intent_id": "question-intent-f48cefd6785a7d4c",
-  "product_id": 136086,
-  "family": "seedling",
-  "intent": "total_cost",
+  "canonical_intent_id": "question-intent-6d747396abb97564",
+  "product_id": 141002,
+  "family": "fertilizer",
+  "intent": "mix",
   "scenario_dimensions": {
+    "water": true,
     "crop": "تره"
   },
-  "potential_article_gap": true,
+  "potential_article_gap": false,
   "potential_hub_gap": false,
   "compatibility_gap": false,
   "evidence_classification": "synthetic_editorial_question_generator_not_customer_evidence",
