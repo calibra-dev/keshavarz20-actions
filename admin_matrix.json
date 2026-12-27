@@ -1,0 +1,724 @@
+{
+  "version": 1,
+  "scope": "Generic admin coverage plan. This is not a live inventory or evidence. Resolve actual module labels, routes and controls privately. Add every newly discovered feature before release review.",
+  "modes": {
+    "read": "Read-only or nonpersistent actions; do not export personal information.",
+    "fixture": "Only owned disposable records on authorized staging; verify readback and cleanup.",
+    "sandbox": "Isolated fake integrations and explicit cost/notification controls; otherwise BLOCKED.",
+    "role": "Dedicated authorized test identities and explicit permission boundaries; otherwise BLOCKED."
+  },
+  "modules": [
+    {
+      "id": "dashboard",
+      "name": "Dashboard",
+      "cases": [
+        {
+          "id": "dashboard-01",
+          "mode": "read",
+          "expected": "Load all cards and compare totals with filtered source records"
+        },
+        {
+          "id": "dashboard-02",
+          "mode": "read",
+          "expected": "Change each available date range and compare chart labels and totals"
+        },
+        {
+          "id": "dashboard-03",
+          "mode": "read",
+          "expected": "Open each shortcut and verify destination"
+        },
+        {
+          "id": "dashboard-04",
+          "mode": "fixture",
+          "expected": "Complete a setup step using a test record and verify checklist readback"
+        },
+        {
+          "id": "dashboard-05",
+          "mode": "read",
+          "expected": "Check recent orders, top sellers, zero state and loading state"
+        }
+      ]
+    },
+    {
+      "id": "analytics",
+      "name": "Analytics and reports",
+      "cases": [
+        {
+          "id": "analytics-01",
+          "mode": "read",
+          "expected": "Verify map, legend, province or region totals against source data"
+        },
+        {
+          "id": "analytics-02",
+          "mode": "read",
+          "expected": "Exercise dates, channels, filters and report tabs"
+        },
+        {
+          "id": "analytics-03",
+          "mode": "read",
+          "expected": "Verify empty report and export if safe and contains only test data"
+        },
+        {
+          "id": "analytics-04",
+          "mode": "read",
+          "expected": "Check chart tooltips and RTL labels"
+        }
+      ]
+    },
+    {
+      "id": "orders",
+      "name": "Orders",
+      "cases": [
+        {
+          "id": "orders-01",
+          "mode": "read",
+          "expected": "Exercise order list tabs, filters, date ranges, pagination and search"
+        },
+        {
+          "id": "orders-02",
+          "mode": "fixture",
+          "expected": "Create a disposable order and verify line totals, taxes, shipping and stock"
+        },
+        {
+          "id": "orders-03",
+          "mode": "fixture",
+          "expected": "Change status and verify persistence and dashboard totals"
+        },
+        {
+          "id": "orders-04",
+          "mode": "fixture",
+          "expected": "Edit or cancel only disposable order and verify resulting stock"
+        },
+        {
+          "id": "orders-05",
+          "mode": "sandbox",
+          "expected": "Test checkout and payment callbacks with sandbox gateway only"
+        },
+        {
+          "id": "orders-06",
+          "mode": "sandbox",
+          "expected": "Test duplicate submission and retries without charging or messaging"
+        }
+      ]
+    },
+    {
+      "id": "invoices",
+      "name": "Invoices",
+      "cases": [
+        {
+          "id": "invoices-01",
+          "mode": "read",
+          "expected": "Inspect list and status filters, settings and empty states"
+        },
+        {
+          "id": "invoices-02",
+          "mode": "fixture",
+          "expected": "Create draft invoice and verify amounts, currency, discounts and tax"
+        },
+        {
+          "id": "invoices-03",
+          "mode": "fixture",
+          "expected": "Edit draft, reload, print or render PDF and verify RTL layout"
+        },
+        {
+          "id": "invoices-04",
+          "mode": "sandbox",
+          "expected": "Check test payment state transitions without real payment"
+        }
+      ]
+    },
+    {
+      "id": "returns",
+      "name": "Returns",
+      "cases": [
+        {
+          "id": "returns-01",
+          "mode": "read",
+          "expected": "Inspect filters, empty state and order lookup"
+        },
+        {
+          "id": "returns-02",
+          "mode": "fixture",
+          "expected": "Create return against a disposable order and test approval/rejection"
+        },
+        {
+          "id": "returns-03",
+          "mode": "sandbox",
+          "expected": "Test partial/full refund only with sandbox payment and fixture order"
+        },
+        {
+          "id": "returns-04",
+          "mode": "fixture",
+          "expected": "Check restocking and return history against source"
+        }
+      ]
+    },
+    {
+      "id": "customers",
+      "name": "Customers",
+      "cases": [
+        {
+          "id": "customers-01",
+          "mode": "read",
+          "expected": "Exercise search, filters, details and list navigation without exporting PII"
+        },
+        {
+          "id": "customers-02",
+          "mode": "fixture",
+          "expected": "Create test customer with non-deliverable contact, edit and reload"
+        },
+        {
+          "id": "customers-03",
+          "mode": "fixture",
+          "expected": "Verify validation, duplicate handling and cleanup of test customer"
+        },
+        {
+          "id": "customers-04",
+          "mode": "role",
+          "expected": "Check customer information visible only to authorized roles"
+        }
+      ]
+    },
+    {
+      "id": "products",
+      "name": "Products",
+      "cases": [
+        {
+          "id": "products-01",
+          "mode": "read",
+          "expected": "Exercise tabs, search, filters, columns, sort and pagination"
+        },
+        {
+          "id": "products-02",
+          "mode": "fixture",
+          "expected": "Create simple product as draft and verify state after reload and storefront nonvisibility"
+        },
+        {
+          "id": "products-03",
+          "mode": "fixture",
+          "expected": "Edit title, price, SKU, stock, dimensions and SEO on fixture then reload"
+        },
+        {
+          "id": "products-04",
+          "mode": "fixture",
+          "expected": "Create variable product with attributes and check variant pricing and stock"
+        },
+        {
+          "id": "products-05",
+          "mode": "fixture",
+          "expected": "Test invalid negative price, duplicate SKU, missing required fields and long text"
+        },
+        {
+          "id": "products-06",
+          "mode": "fixture",
+          "expected": "Test duplicate, bulk operations on own fixtures, trash and restore"
+        },
+        {
+          "id": "products-07",
+          "mode": "fixture",
+          "expected": "Verify media, categories, tags, brand and public preview on fixture"
+        }
+      ]
+    },
+    {
+      "id": "product_categories",
+      "name": "Product categories",
+      "cases": [
+        {
+          "id": "product_categories-01",
+          "mode": "read",
+          "expected": "Verify tree, root/child tabs, search and counts, distinguish assignments from unique products"
+        },
+        {
+          "id": "product_categories-02",
+          "mode": "fixture",
+          "expected": "Create parent and child, rename, reorder, reload and remove own fixtures"
+        },
+        {
+          "id": "product_categories-03",
+          "mode": "fixture",
+          "expected": "Test duplicate name/slug and invalid hierarchy"
+        }
+      ]
+    },
+    {
+      "id": "product_tags",
+      "name": "Product tags",
+      "cases": [
+        {
+          "id": "product_tags-01",
+          "mode": "read",
+          "expected": "Check search, list, count and pagination"
+        },
+        {
+          "id": "product_tags-02",
+          "mode": "fixture",
+          "expected": "Create, rename, associate and remove test tag"
+        },
+        {
+          "id": "product_tags-03",
+          "mode": "fixture",
+          "expected": "Check duplicate slug validation"
+        }
+      ]
+    },
+    {
+      "id": "brands",
+      "name": "Brands",
+      "cases": [
+        {
+          "id": "brands-01",
+          "mode": "read",
+          "expected": "Inspect list, filters, count and details"
+        },
+        {
+          "id": "brands-02",
+          "mode": "fixture",
+          "expected": "Create test brand, attach to fixture product, edit and remove"
+        },
+        {
+          "id": "brands-03",
+          "mode": "fixture",
+          "expected": "Check required fields and duplicate handling"
+        }
+      ]
+    },
+    {
+      "id": "attributes",
+      "name": "Attributes",
+      "cases": [
+        {
+          "id": "attributes-01",
+          "mode": "read",
+          "expected": "Inspect attribute list and terms"
+        },
+        {
+          "id": "attributes-02",
+          "mode": "fixture",
+          "expected": "Create test attribute and multiple values, attach to variable product"
+        },
+        {
+          "id": "attributes-03",
+          "mode": "fixture",
+          "expected": "Edit term and verify linked variation behavior"
+        },
+        {
+          "id": "attributes-04",
+          "mode": "fixture",
+          "expected": "Check duplicate and invalid values; clean up own records"
+        }
+      ]
+    },
+    {
+      "id": "reviews",
+      "name": "Product reviews",
+      "cases": [
+        {
+          "id": "reviews-01",
+          "mode": "read",
+          "expected": "Inspect search, rating and moderation filters"
+        },
+        {
+          "id": "reviews-02",
+          "mode": "fixture",
+          "expected": "Moderate only synthetic review and verify aggregate rating"
+        },
+        {
+          "id": "reviews-03",
+          "mode": "fixture",
+          "expected": "Check empty text, long text and invalid rating"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "name": "Media",
+      "cases": [
+        {
+          "id": "media-01",
+          "mode": "read",
+          "expected": "Inspect library, grid/list modes, search and image metadata"
+        },
+        {
+          "id": "media-02",
+          "mode": "fixture",
+          "expected": "Upload disposable small image, verify preview and alt text after reload"
+        },
+        {
+          "id": "media-03",
+          "mode": "fixture",
+          "expected": "Test allowed size/type and invalid file handling"
+        },
+        {
+          "id": "media-04",
+          "mode": "fixture",
+          "expected": "Delete only uploaded unreferenced fixture and verify cleanup"
+        }
+      ]
+    },
+    {
+      "id": "coupons",
+      "name": "Discount codes",
+      "cases": [
+        {
+          "id": "coupons-01",
+          "mode": "read",
+          "expected": "Inspect list, filters, usage and export controls"
+        },
+        {
+          "id": "coupons-02",
+          "mode": "fixture",
+          "expected": "Create percentage and fixed coupon fixtures and verify restrictions persist"
+        },
+        {
+          "id": "coupons-03",
+          "mode": "fixture",
+          "expected": "Check invalid percent, expiry, duplicate code and min/max amount"
+        },
+        {
+          "id": "coupons-04",
+          "mode": "sandbox",
+          "expected": "Apply coupon in sandbox cart and verify total and usage count"
+        },
+        {
+          "id": "coupons-05",
+          "mode": "fixture",
+          "expected": "Disable or delete own test coupon and verify absence"
+        }
+      ]
+    },
+    {
+      "id": "deals",
+      "name": "Promotional deals",
+      "cases": [
+        {
+          "id": "deals-01",
+          "mode": "read",
+          "expected": "Inspect list and scheduling controls"
+        },
+        {
+          "id": "deals-02",
+          "mode": "fixture",
+          "expected": "Create and edit fixture deal, verify timing, products and displayed price"
+        },
+        {
+          "id": "deals-03",
+          "mode": "fixture",
+          "expected": "Test overlapping dates and invalid discount; remove own deal"
+        }
+      ]
+    },
+    {
+      "id": "collections",
+      "name": "Collections",
+      "cases": [
+        {
+          "id": "collections-01",
+          "mode": "read",
+          "expected": "Inspect collection list and membership controls"
+        },
+        {
+          "id": "collections-02",
+          "mode": "fixture",
+          "expected": "Create fixture manual or rule-based collection and verify membership"
+        },
+        {
+          "id": "collections-03",
+          "mode": "fixture",
+          "expected": "Edit ordering and delete own collection"
+        }
+      ]
+    },
+    {
+      "id": "posts",
+      "name": "Posts",
+      "cases": [
+        {
+          "id": "posts-01",
+          "mode": "read",
+          "expected": "Inspect lists, tabs, search and filters"
+        },
+        {
+          "id": "posts-02",
+          "mode": "fixture",
+          "expected": "Create draft, edit rich text and verify persistence without unintended publication"
+        },
+        {
+          "id": "posts-03",
+          "mode": "fixture",
+          "expected": "Check SEO fields, slug, excerpt, media and preview on own draft"
+        },
+        {
+          "id": "posts-04",
+          "mode": "fixture",
+          "expected": "Test scheduling only in sandbox and trash/restore own draft"
+        }
+      ]
+    },
+    {
+      "id": "post_categories",
+      "name": "Post categories",
+      "cases": [
+        {
+          "id": "post_categories-01",
+          "mode": "read",
+          "expected": "Inspect hierarchy and count"
+        },
+        {
+          "id": "post_categories-02",
+          "mode": "fixture",
+          "expected": "Create parent/child, attach to test post, edit and remove"
+        },
+        {
+          "id": "post_categories-03",
+          "mode": "fixture",
+          "expected": "Check duplicate or invalid slug"
+        }
+      ]
+    },
+    {
+      "id": "post_tags",
+      "name": "Post tags",
+      "cases": [
+        {
+          "id": "post_tags-01",
+          "mode": "read",
+          "expected": "Inspect list and search"
+        },
+        {
+          "id": "post_tags-02",
+          "mode": "fixture",
+          "expected": "Create and attach test tag, edit and remove"
+        },
+        {
+          "id": "post_tags-03",
+          "mode": "fixture",
+          "expected": "Check duplicates"
+        }
+      ]
+    },
+    {
+      "id": "comments",
+      "name": "Post comments",
+      "cases": [
+        {
+          "id": "comments-01",
+          "mode": "read",
+          "expected": "Inspect moderation queue, filters and statuses"
+        },
+        {
+          "id": "comments-02",
+          "mode": "fixture",
+          "expected": "Moderate synthetic comment without notifying real people"
+        },
+        {
+          "id": "comments-03",
+          "mode": "fixture",
+          "expected": "Check long content and spam states for fixture"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "name": "Store design",
+      "cases": [
+        {
+          "id": "design-01",
+          "mode": "read",
+          "expected": "Inspect editor controls, viewport previews and section inventory"
+        },
+        {
+          "id": "design-02",
+          "mode": "fixture",
+          "expected": "Edit only a disposable draft design and verify preview/save/undo"
+        },
+        {
+          "id": "design-03",
+          "mode": "fixture",
+          "expected": "Test banner/media, colors, typography and mobile layout without public publish"
+        }
+      ]
+    },
+    {
+      "id": "pages",
+      "name": "Pages",
+      "cases": [
+        {
+          "id": "pages-01",
+          "mode": "read",
+          "expected": "Inspect list and status filters"
+        },
+        {
+          "id": "pages-02",
+          "mode": "fixture",
+          "expected": "Create draft page, edit content and SEO, verify preview and reload"
+        },
+        {
+          "id": "pages-03",
+          "mode": "fixture",
+          "expected": "Check slug collisions, links and trash/restore"
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "name": "Store templates",
+      "cases": [
+        {
+          "id": "templates-01",
+          "mode": "read",
+          "expected": "Inspect template catalog, preview and active-state indicators"
+        },
+        {
+          "id": "templates-02",
+          "mode": "fixture",
+          "expected": "Test template selection and customization on disposable draft clone only"
+        },
+        {
+          "id": "templates-03",
+          "mode": "fixture",
+          "expected": "Verify preview does not modify live theme"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI",
+      "cases": [
+        {
+          "id": "ai-01",
+          "mode": "read",
+          "expected": "Inventory all AI modules, model settings and task history"
+        },
+        {
+          "id": "ai-02",
+          "mode": "sandbox",
+          "expected": "Test safe synthetic generation, validation, error handling and output controls within explicit usage budget"
+        },
+        {
+          "id": "ai-03",
+          "mode": "sandbox",
+          "expected": "Verify cancel/retry, quota and empty-input behavior; no confidential prompts or auto-publication"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "name": "Support",
+      "cases": [
+        {
+          "id": "support-01",
+          "mode": "read",
+          "expected": "Inspect ticket list, statuses, filters and help center"
+        },
+        {
+          "id": "support-02",
+          "mode": "sandbox",
+          "expected": "Create and respond to synthetic ticket only if isolated from real support staff and notifications"
+        },
+        {
+          "id": "support-03",
+          "mode": "sandbox",
+          "expected": "Test attachment validation, AI answer and escalation in sandbox"
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "name": "Settings",
+      "cases": [
+        {
+          "id": "settings-01",
+          "mode": "read",
+          "expected": "Discover every settings tab and nested field; compare UI to supported configuration"
+        },
+        {
+          "id": "settings-02",
+          "mode": "fixture",
+          "expected": "Verify general store settings with isolated clone and reload/rollback"
+        },
+        {
+          "id": "settings-03",
+          "mode": "sandbox",
+          "expected": "Check payment, checkout, shipping and tax with sandbox providers only"
+        },
+        {
+          "id": "settings-04",
+          "mode": "sandbox",
+          "expected": "Check email, SMS, notification templates without contacting real recipients"
+        },
+        {
+          "id": "settings-05",
+          "mode": "role",
+          "expected": "Check team roles, permissions and tenant isolation using separately authorized test users"
+        },
+        {
+          "id": "settings-06",
+          "mode": "read",
+          "expected": "Inspect domain, SEO, locale, currency, integrations and security controls when available"
+        },
+        {
+          "id": "settings-07",
+          "mode": "fixture",
+          "expected": "Check invalid config, unsaved changes and rollback only on isolated clone"
+        }
+      ]
+    },
+    {
+      "id": "global_ui",
+      "name": "Cross-cutting admin UI",
+      "cases": [
+        {
+          "id": "global_ui-01",
+          "mode": "read",
+          "expected": "Inventory all menus, submenus, tabs, dialogs, dropdowns, buttons and fields"
+        },
+        {
+          "id": "global_ui-02",
+          "mode": "read",
+          "expected": "Test navigation, breadcrumbs, back/forward, direct routes, global search and theme controls"
+        },
+        {
+          "id": "global_ui-03",
+          "mode": "read",
+          "expected": "Measure icon size/stroke, alignment, spacing, font and clipping at seven widths"
+        },
+        {
+          "id": "global_ui-04",
+          "mode": "read",
+          "expected": "Review RTL mixed text, date/currency presentation and spelling"
+        },
+        {
+          "id": "global_ui-05",
+          "mode": "read",
+          "expected": "Check keyboard focus, labels, dialogs, contrast candidates and touch targets"
+        },
+        {
+          "id": "global_ui-06",
+          "mode": "read",
+          "expected": "Check loading, empty, error, success and disabled states across pages"
+        },
+        {
+          "id": "global_ui-07",
+          "mode": "read",
+          "expected": "Capture console/network error counts and timing metrics per route"
+        },
+        {
+          "id": "global_ui-08",
+          "mode": "role",
+          "expected": "Check access boundaries using dedicated test accounts without crossing tenant scope"
+        },
+        {
+          "id": "global_ui-09",
+          "mode": "fixture",
+          "expected": "Test refresh persistence, cancel, undo and repeated submissions on own fixtures"
+        },
+        {
+          "id": "global_ui-10",
+          "mode": "read",
+          "expected": "Record unvisited dynamic routes, hidden or feature-flagged modules as not run"
+        }
+      ]
+    }
+  ]
+}
