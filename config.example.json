@@ -1,0 +1,11 @@
+{
+  "origin": "https://example.invalid",
+  "tenant": "/test-tenant",
+  "routes": [
+    "/dashboard",
+    "/products",
+    "/settings"
+  ],
+  "admin_selector": "[data-testid='admin-shell']",
+  "expected_direction": "rtl"
+}
