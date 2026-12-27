@@ -38,7 +38,7 @@
       const top=document.elementFromPoint(x,y);
       if(top&&top!==e&&!e.contains(top))blocked.push(top);
     }
-    return {ratio:blocked.length/samples.length,occluder:blocked[0]?sel(blocked[0]):null};
+    return {ratio:blocked.length/samples.length,blocked_samples:blocked.length,total_samples:samples.length,occluder:blocked[0]?sel(blocked[0]):null};
   };
   const issues=[],limit=500;
   let issueCount=0;
@@ -61,7 +61,7 @@
     const s=getComputedStyle(e),v=clippedRect(e,r);
     if(enabled(e)){
       const h=hit(e,v);
-      if(h.ratio>=.34)add('CONTROL_HIT_AREA_OBSCURED',e,{blocked_ratio:round(h.ratio),occluder:h.occluder});
+      if(h.blocked_samples>=3)add('CONTROL_HIT_AREA_OBSCURED',e,{blocked_ratio:round(h.ratio),blocked_samples:h.blocked_samples,total_samples:h.total_samples,occluder:h.occluder});
       if((r.width<24||r.height<24)&&!e.matches('input[type=checkbox],input[type=radio]'))add('TARGET_24_CANDIDATE',e,{note:'Check WCAG spacing and other exceptions manually'});
       if(options.touch===true&&(r.width<44||r.height<44))add('TOUCH_44_DESIGN_CANDIDATE',e,{note:'Internal mobile design target, not a WCAG AA pass/fail'});
     }

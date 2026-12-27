@@ -31,7 +31,7 @@ class EngineTests(unittest.TestCase):
             self.assertFalse(allowed(bad,ORIGIN,TENANT))
     def test_invalid_config(self):
         with self.assertRaises(ValueError):validate(dict(CONFIG,routes=["//other.invalid"]))
-    def test_seven_viewports(self):
+    def test_fifteen_viewports(self):
         self.assertEqual(len(VIEWPORTS),15)
         for width,height in VIEWPORTS:
             self.page.set_viewport_size({"width":width,"height":height})

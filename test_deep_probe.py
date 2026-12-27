@@ -26,9 +26,11 @@ class DeepProbeTests(unittest.TestCase):
         return {r["code"] for r in self.run_html(html,options)["issues"]}
     def test_map_back_chip_overlap(self):
         h='<div style="position:relative;height:100px"><button style="position:absolute;left:50px;top:10px;width:180px;height:40px">Back to national map</button><button style="position:absolute;left:30px;top:10px;width:90px;height:40px;z-index:3">Province</button></div>'
-        c=self.codes(h)
+        result=self.run_html(h)
+        c={x["code"] for x in result["issues"]}
         self.assertIn("PEER_CONTROL_OVERLAP_CANDIDATE",c)
         self.assertIn("CONTROL_HIT_AREA_OBSCURED",c)
+        self.assertTrue(any(x.get("blocked_samples")==3 and x.get("total_samples")==9 for x in result["issues"] if x["code"]=="CONTROL_HIT_AREA_OBSCURED"),result)
     def test_map_back_chip_fixed(self):
         h='<div style="display:flex;gap:8px;flex-wrap:wrap"><button style="width:170px;height:44px">Back to map</button><button style="width:90px;height:44px">Province</button></div>'
         c=self.codes(h)
