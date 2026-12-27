@@ -1202,6 +1202,146 @@
           "expected": "Measure timings and runtime errors; record candidate defects with exact evidence"
         }
       ]
+    },
+    {
+      "id": "micro_geometry",
+      "name": "Micro geometry and dynamic layout",
+      "cases": [
+        {
+          "id": "micro_geometry-01",
+          "mode": "read",
+          "expected": "Measure peer overlap and control hit-area occlusion in each viewport"
+        },
+        {
+          "id": "micro_geometry-02",
+          "mode": "read",
+          "expected": "Check text ranges clipped by scroll/overflow ancestors, including RTL and long mixed labels"
+        },
+        {
+          "id": "micro_geometry-03",
+          "mode": "read",
+          "expected": "Measure touch targets separately from icon glyph dimensions; verify spacing exceptions"
+        },
+        {
+          "id": "micro_geometry-04",
+          "mode": "read",
+          "expected": "Measure top, middle, bottom and nested scroll states; record sampled coverage"
+        },
+        {
+          "id": "micro_geometry-05",
+          "mode": "read",
+          "expected": "Inspect sticky headers, modal layering, focus visibility, tooltips and popovers"
+        }
+      ]
+    },
+    {
+      "id": "map_interaction",
+      "name": "Map responsive and data",
+      "cases": [
+        {
+          "id": "map_interaction-01",
+          "mode": "read",
+          "expected": "Verify country and province navigation controls never overlap at narrow widths"
+        },
+        {
+          "id": "map_interaction-02",
+          "mode": "read",
+          "expected": "Check map label size and toolbar occlusion at every supported zoom and view"
+        },
+        {
+          "id": "map_interaction-03",
+          "mode": "read",
+          "expected": "Verify county selection, zoom, pan, reset and alternate list navigation"
+        },
+        {
+          "id": "map_interaction-04",
+          "mode": "read",
+          "expected": "Compare map legend and counts with unique customers, orders and monetary totals for each filter"
+        },
+        {
+          "id": "map_interaction-05",
+          "mode": "read",
+          "expected": "Verify loading, empty, missing-region, long names and responsive layout"
+        }
+      ]
+    },
+    {
+      "id": "category_interaction",
+      "name": "Category tree interactions",
+      "cases": [
+        {
+          "id": "category_interaction-01",
+          "mode": "fixture",
+          "expected": "Reorder owned categories using mouse and touch with explicit drop result and reload"
+        },
+        {
+          "id": "category_interaction-02",
+          "mode": "fixture",
+          "expected": "Cancel drag with Escape, release outside drop target, touch scroll and pointercancel; check overlay gone"
+        },
+        {
+          "id": "category_interaction-03",
+          "mode": "fixture",
+          "expected": "Verify single-pointer or keyboard alternative to drag if offered; record missing alternative"
+        },
+        {
+          "id": "category_interaction-04",
+          "mode": "fixture",
+          "expected": "Verify expanded edit form remains reachable after reorder and no unintended cover change"
+        }
+      ]
+    },
+    {
+      "id": "metric_semantics",
+      "name": "Dashboard metric semantics",
+      "cases": [
+        {
+          "id": "metric_semantics-01",
+          "mode": "read",
+          "expected": "Compare zero, positive and negative changes with neutral/up/down presentation and source totals"
+        },
+        {
+          "id": "metric_semantics-02",
+          "mode": "read",
+          "expected": "Verify trend data, date range, number formatting and zero denominator handling"
+        },
+        {
+          "id": "metric_semantics-03",
+          "mode": "read",
+          "expected": "Review card density, mobile grouping and chart readability"
+        }
+      ]
+    },
+    {
+      "id": "test_combinations",
+      "name": "Combinatorial and state coverage",
+      "cases": [
+        {
+          "id": "test_combinations-01",
+          "mode": "read",
+          "expected": "Exercise pairwise combinations of width group, theme, pointer, content length and device pixel ratio; report constraints and exact coverage"
+        },
+        {
+          "id": "test_combinations-02",
+          "mode": "read",
+          "expected": "Verify default, hover, focus, selected, expanded, disabled, loading, empty, error and success states for each relevant control"
+        },
+        {
+          "id": "test_combinations-03",
+          "mode": "read",
+          "expected": "Check breakpoint values immediately below, at and above actual CSS breakpoints"
+        },
+        {
+          "id": "test_combinations-04",
+          "mode": "read",
+          "expected": "Use approved baseline screenshot comparisons in same rendering environment; do not accept a baseline automatically"
+        },
+        {
+          "id": "test_combinations-05",
+          "mode": "sandbox",
+          "expected": "Test slow network, offline, timeout, server error, retries and concurrent submissions with synthetic data"
+        }
+      ]
     }
   ]
 }

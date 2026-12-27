@@ -41,7 +41,7 @@ class LifecycleTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.p=sync_playwright().start()
-        cls.b=cls.p.chromium.launch()
+        cls.b=getattr(cls.p,os.environ.get("RAAYTI_BROWSER","chromium")).launch()
     @classmethod
     def tearDownClass(cls):
         cls.b.close();cls.p.stop()

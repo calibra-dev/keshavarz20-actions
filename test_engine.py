@@ -13,7 +13,7 @@ class EngineTests(unittest.TestCase):
         cls.p=sync_playwright().start()
         opts={"headless":True}
         if os.environ.get("SYSTEM_CHROMIUM")=="1":opts["executable_path"]="/usr/bin/chromium"
-        cls.browser=cls.p.chromium.launch(**opts)
+        cls.browser=getattr(cls.p,os.environ.get("RAAYTI_BROWSER","chromium")).launch(**opts)
     @classmethod
     def tearDownClass(cls):
         cls.browser.close()
@@ -32,7 +32,7 @@ class EngineTests(unittest.TestCase):
     def test_invalid_config(self):
         with self.assertRaises(ValueError):validate(dict(CONFIG,routes=["//other.invalid"]))
     def test_seven_viewports(self):
-        self.assertEqual(len(VIEWPORTS),7)
+        self.assertEqual(len(VIEWPORTS),15)
         for width,height in VIEWPORTS:
             self.page.set_viewport_size({"width":width,"height":height})
             self.page.set_content("<html dir=rtl><body>fixture</body></html>")

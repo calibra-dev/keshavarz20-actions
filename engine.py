@@ -7,7 +7,7 @@ import os
 from playwright.sync_api import sync_playwright
 
 SCRIPT = Path(__file__).with_name("dom_audit.js").read_text(encoding="utf-8")
-VIEWPORTS = [(360,800),(390,844),(768,1024),(1024,768),(1366,768),(1920,1080),(2560,1440)]
+from deep_probe import VIEWPORTS, measure, scroll_samples
 
 def valid_path(path):
     return isinstance(path,str) and path.startswith("/") and not path.startswith("//") and not any(x in path for x in ("\\","%","?","#")) and not any(x in (".","..") for x in path.split("/"))
@@ -49,12 +49,14 @@ def icon_candidates(groups):
                     issues.append({"code":"ICON_CENTER_ALIGNMENT_CANDIDATE","group":group,"selector":i["selector"],"offset_x":i["offset_x"],"offset_y":i["offset_y"]})
     return issues
 
-def scan(page, direction="rtl"):
+def scan(page, direction="rtl", deep_options=None):
     data=page.evaluate(SCRIPT)
     data["issues"]+=icon_candidates(data["icon_groups"])
     if data["direction"]!=direction:
         data["issues"].append({"code":"UNEXPECTED_DOCUMENT_DIRECTION","actual":data["direction"],"expected":direction})
     data["navigation_timing"]=page.evaluate("() => {const e=performance.getEntriesByType('navigation')[0];return e?{response_start_ms:e.responseStart,dom_content_loaded_ms:e.domContentLoadedEventEnd,load_ms:e.loadEventEnd,resource_count:performance.getEntriesByType('resource').length}:null}")
+    data["deep"]=measure(page,deep_options)
+    data["issues"]+=data["deep"]["issues"]
     return data
 
 def audit(config,state,browser_name,system=False):
@@ -69,7 +71,7 @@ def audit(config,state,browser_name,system=False):
         browser=getattr(p,browser_name).launch(**opts)
         try:
             for width,height in VIEWPORTS:
-                context=browser.new_context(viewport={"width":width,"height":height},storage_state=state,accept_downloads=False)
+                context=browser.new_context(viewport={"width":width,"height":height},storage_state=state,accept_downloads=False,has_touch=width<=430,device_scale_factor=2 if width<=430 else 1,service_workers="block")
                 try:
                     for route in routes:
                         item={"route":route,"viewport":[width,height],"status":"NOT_RUN","browser":browser_name}
@@ -93,7 +95,9 @@ def audit(config,state,browser_name,system=False):
                             if response and response.status>=400:raise RuntimeError("HTTP_ERROR")
                             page.locator(config["admin_selector"]).first.wait_for(state="visible",timeout=10000)
                             page.evaluate("() => Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))])")
-                            item["dom"]=scan(page,config.get("expected_direction","rtl"))
+                            deep_options={**config.get("deep_options",{}),"touch":width<=430}
+                            item["dom"]=scan(page,config.get("expected_direction","rtl"),deep_options)
+                            item["scroll_probe"]=scroll_samples(page,deep_options,max_samples=8)
                             item["status"]="MEASURED"
                         except Exception as exc:
                             item["status"]="BLOCKED"
