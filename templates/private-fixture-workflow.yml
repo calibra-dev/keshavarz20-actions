@@ -1,0 +1,43 @@
+# Copy ONLY to a dedicated private repository after verifying target config.
+name: RAAYTI QA private authenticated fixture tests
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: raayti-private-staging
+  cancel-in-progress: false
+jobs:
+  fixtures:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-24.04
+    environment: raayti-staging
+    timeout-minutes: 35
+    env:
+      RAAYTI_PRIVATE_CI: '1'
+      RAAYTI_REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Run verified staging fixture adapters
+        env:
+          QA_STATE: ${{ secrets.RAAYTI_QA_STATE }}
+          QA_CONFIG: ${{ secrets.RAAYTI_QA_CONFIG }}
+        shell: bash
+        run: |
+          set +x
+          umask 077
+          test -n "$QA_STATE" && test -n "$QA_CONFIG"
+          mkdir -p .auth
+          trap 'rm -f .auth/state.json private-config.json private-evidence.json' EXIT
+          printf '%s' "$QA_STATE" > .auth/state.json
+          printf '%s' "$QA_CONFIG" > private-config.json
+          unset QA_STATE QA_CONFIG
+          python lifecycle.py --config private-config.json --state .auth/state.json --out private-evidence.json --confirm-fixtures STAGING_DISPOSABLE_ONLY
+          # Do not upload session, configuration, screenshots, or raw reports by default.

@@ -1,0 +1,72 @@
+{
+  "origin": "https://example.invalid",
+  "tenant": "/test",
+  "routes": [
+    "/dashboard"
+  ],
+  "admin_selector": "[data-testid='admin']",
+  "admin_locator": {
+    "testid": "admin"
+  },
+  "staging_only": true,
+  "flows": [
+    {
+      "id": "products",
+      "create_path": "/products/new",
+      "detail_pattern": "/products/[0-9]+",
+      "draft_status": "Draft",
+      "trash_status": "Trashed",
+      "controls": {
+        "name": {
+          "label": "Name"
+        },
+        "create": {
+          "role": "button",
+          "name": "Save draft"
+        },
+        "save": {
+          "role": "button",
+          "name": "Save"
+        },
+        "status": {
+          "testid": "status"
+        },
+        "delete": {
+          "role": "button",
+          "name": "Trash"
+        },
+        "dialog": {
+          "role": "dialog",
+          "name": "Confirm deletion"
+        },
+        "confirm": {
+          "role": "button",
+          "name": "Confirm"
+        },
+        "restore": {
+          "role": "button",
+          "name": "Restore"
+        },
+        "title": {
+          "testid": "title"
+        }
+      },
+      "create_fields": [
+        {
+          "locator": {
+            "label": "Price"
+          },
+          "value": "100"
+        }
+      ],
+      "edit_fields": [
+        {
+          "locator": {
+            "label": "Price"
+          },
+          "value": "200"
+        }
+      ]
+    }
+  ]
+}

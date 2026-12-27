@@ -10,7 +10,7 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(result["executed_cases"],0)
         self.assertEqual(result["totals"]["NOT_RUN"],result["planned_cases"])
         self.assertEqual(result["verdict"],"INCOMPLETE")
-        self.assertEqual(len(self.modules),27)
+        self.assertEqual(len(self.modules),55)
     def test_reject_pass_without_evidence(self):
         with self.assertRaises(ValueError):summarize(self.modules,[{"id":self.case,"status":"PASS"}])
     def test_reject_unjustified_skip(self):

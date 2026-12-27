@@ -719,6 +719,489 @@
           "expected": "Record unvisited dynamic routes, hidden or feature-flagged modules as not run"
         }
       ]
+    },
+    {
+      "id": "settings_general",
+      "name": "General settings",
+      "cases": [
+        {
+          "id": "settings_general-01",
+          "mode": "read",
+          "expected": "Inventory every field, option, dependency and validation message"
+        },
+        {
+          "id": "settings_general-02",
+          "mode": "fixture",
+          "expected": "Change a reversible setting only on disposable shop, save, reload, verify downstream and revert"
+        }
+      ]
+    },
+    {
+      "id": "settings_datetime",
+      "name": "Date and time",
+      "cases": [
+        {
+          "id": "settings_datetime-01",
+          "mode": "fixture",
+          "expected": "Test each predefined and custom format, persistence and matching UI output"
+        },
+        {
+          "id": "settings_datetime-02",
+          "mode": "fixture",
+          "expected": "Test invalid format and restore original configuration"
+        }
+      ]
+    },
+    {
+      "id": "settings_media",
+      "name": "Media settings",
+      "cases": [
+        {
+          "id": "settings_media-01",
+          "mode": "read",
+          "expected": "Inventory image size, format and upload controls"
+        },
+        {
+          "id": "settings_media-02",
+          "mode": "fixture",
+          "expected": "Verify allowed settings on isolated clone and resulting test media"
+        }
+      ]
+    },
+    {
+      "id": "settings_products",
+      "name": "Product settings",
+      "cases": [
+        {
+          "id": "settings_products-01",
+          "mode": "read",
+          "expected": "Inventory every field and option"
+        },
+        {
+          "id": "settings_products-02",
+          "mode": "fixture",
+          "expected": "Change safe product-display setting on isolated clone, verify on storefront and revert"
+        }
+      ]
+    },
+    {
+      "id": "settings_tax",
+      "name": "Tax",
+      "cases": [
+        {
+          "id": "settings_tax-01",
+          "mode": "read",
+          "expected": "Inspect tax classes, rates, and validation"
+        },
+        {
+          "id": "settings_tax-02",
+          "mode": "sandbox",
+          "expected": "Create tax fixture; verify cart/invoice totals, rounding and cleanup"
+        }
+      ]
+    },
+    {
+      "id": "settings_shipping",
+      "name": "Shipping",
+      "cases": [
+        {
+          "id": "settings_shipping-01",
+          "mode": "read",
+          "expected": "Inspect shipping zones, classes and methods"
+        },
+        {
+          "id": "settings_shipping-02",
+          "mode": "sandbox",
+          "expected": "Test matching/nonmatching address, shipping cost and cleanup using fixtures"
+        }
+      ]
+    },
+    {
+      "id": "settings_payments",
+      "name": "Payments",
+      "cases": [
+        {
+          "id": "settings_payments-01",
+          "mode": "read",
+          "expected": "Inspect enabled methods and required fields without exposing secrets"
+        },
+        {
+          "id": "settings_payments-02",
+          "mode": "sandbox",
+          "expected": "Test success, decline, cancel and duplicate callback with test provider only"
+        }
+      ]
+    },
+    {
+      "id": "settings_checkout",
+      "name": "Checkout",
+      "cases": [
+        {
+          "id": "settings_checkout-01",
+          "mode": "read",
+          "expected": "Inspect guest/account controls and accessible switch states"
+        },
+        {
+          "id": "settings_checkout-02",
+          "mode": "sandbox",
+          "expected": "Verify guest, registered and OTP modes with synthetic identity and no real notifications"
+        }
+      ]
+    },
+    {
+      "id": "settings_invoices",
+      "name": "Invoice settings",
+      "cases": [
+        {
+          "id": "settings_invoices-01",
+          "mode": "read",
+          "expected": "Inspect invoice numbering, format and options"
+        },
+        {
+          "id": "settings_invoices-02",
+          "mode": "fixture",
+          "expected": "Verify draft invoice settings and printable result on isolated clone"
+        }
+      ]
+    },
+    {
+      "id": "settings_recommendations",
+      "name": "Recommendations",
+      "cases": [
+        {
+          "id": "settings_recommendations-01",
+          "mode": "read",
+          "expected": "Inventory controls, disabled and empty states"
+        },
+        {
+          "id": "settings_recommendations-02",
+          "mode": "fixture",
+          "expected": "Change fixture recommendations on isolated clone and verify shopper view"
+        }
+      ]
+    },
+    {
+      "id": "settings_notifications",
+      "name": "Notifications",
+      "cases": [
+        {
+          "id": "settings_notifications-01",
+          "mode": "read",
+          "expected": "Inspect SMS, email and orders tabs, quiet hours and validation without exposing secrets"
+        },
+        {
+          "id": "settings_notifications-02",
+          "mode": "sandbox",
+          "expected": "Test each event using fake provider and test recipient only"
+        }
+      ]
+    },
+    {
+      "id": "settings_messages",
+      "name": "Sent messages",
+      "cases": [
+        {
+          "id": "settings_messages-01",
+          "mode": "read",
+          "expected": "Inspect filters, status, dates, and pagination; do not export or log message contents"
+        },
+        {
+          "id": "settings_messages-02",
+          "mode": "sandbox",
+          "expected": "Verify delivery/failure state using fake provider"
+        }
+      ]
+    },
+    {
+      "id": "settings_returns",
+      "name": "Return settings",
+      "cases": [
+        {
+          "id": "settings_returns-01",
+          "mode": "read",
+          "expected": "Inspect return policy, reasons and controls"
+        },
+        {
+          "id": "settings_returns-02",
+          "mode": "fixture",
+          "expected": "Verify policy on synthetic order and restore isolated settings"
+        }
+      ]
+    },
+    {
+      "id": "settings_team",
+      "name": "Team",
+      "cases": [
+        {
+          "id": "settings_team-01",
+          "mode": "read",
+          "expected": "Inventory roles and permissions without listing private users"
+        },
+        {
+          "id": "settings_team-02",
+          "mode": "role",
+          "expected": "Verify role boundaries with dedicated test accounts; never elevate existing users"
+        }
+      ]
+    },
+    {
+      "id": "settings_domains",
+      "name": "Domain",
+      "cases": [
+        {
+          "id": "settings_domains-01",
+          "mode": "read",
+          "expected": "Inspect status, validation and empty states"
+        },
+        {
+          "id": "settings_domains-02",
+          "mode": "sandbox",
+          "expected": "Test invalid or reserved domain on isolated fixture only; never change actual DNS"
+        }
+      ]
+    },
+    {
+      "id": "settings_plan",
+      "name": "Plan and usage",
+      "cases": [
+        {
+          "id": "settings_plan-01",
+          "mode": "read",
+          "expected": "Verify displayed plan and usage labels and controls"
+        },
+        {
+          "id": "settings_plan-02",
+          "mode": "sandbox",
+          "expected": "Test plan-limit behavior with sandbox billing only; no purchases"
+        }
+      ]
+    },
+    {
+      "id": "editor_home",
+      "name": "Home design editor",
+      "cases": [
+        {
+          "id": "editor_home-01",
+          "mode": "read",
+          "expected": "Follow actual editor link and inspect every available section and panel"
+        },
+        {
+          "id": "editor_home-02",
+          "mode": "fixture",
+          "expected": "Add, reorder, duplicate, configure, hide and remove disposable section, save/reload, undo"
+        },
+        {
+          "id": "editor_home-03",
+          "mode": "fixture",
+          "expected": "Compare draft versus published view on isolated test clone"
+        }
+      ]
+    },
+    {
+      "id": "editor_product",
+      "name": "Product design editor",
+      "cases": [
+        {
+          "id": "editor_product-01",
+          "mode": "read",
+          "expected": "Inventory gallery, buy box, specs, reviews and related product design controls"
+        },
+        {
+          "id": "editor_product-02",
+          "mode": "fixture",
+          "expected": "Test every supported section action on isolated clone and compare public rendering"
+        }
+      ]
+    },
+    {
+      "id": "editor_listing",
+      "name": "Listing/category design editor",
+      "cases": [
+        {
+          "id": "editor_listing-01",
+          "mode": "read",
+          "expected": "Inventory grid, filter, sort and card controls"
+        },
+        {
+          "id": "editor_listing-02",
+          "mode": "fixture",
+          "expected": "Verify changes to fixture listing layout and rollback"
+        }
+      ]
+    },
+    {
+      "id": "editor_theme",
+      "name": "Theme and global layout",
+      "cases": [
+        {
+          "id": "editor_theme-01",
+          "mode": "read",
+          "expected": "Inventory header/footer, logo, typography, colors, corners, spacing, breakpoints, menus"
+        },
+        {
+          "id": "editor_theme-02",
+          "mode": "fixture",
+          "expected": "Change each reversible token or element on isolated clone; save, verify public output and revert"
+        }
+      ]
+    },
+    {
+      "id": "store_home",
+      "name": "Shopper home",
+      "cases": [
+        {
+          "id": "store_home-01",
+          "mode": "read",
+          "expected": "Verify all rendered sections, banner links, carousel, menu, footer and responsive layout"
+        },
+        {
+          "id": "store_home-02",
+          "mode": "read",
+          "expected": "Check empty/loading/error states and images"
+        }
+      ]
+    },
+    {
+      "id": "store_catalog",
+      "name": "Shopper catalog and categories",
+      "cases": [
+        {
+          "id": "store_catalog-01",
+          "mode": "read",
+          "expected": "Exercise search, category/brand filters, sort and pagination"
+        },
+        {
+          "id": "store_catalog-02",
+          "mode": "read",
+          "expected": "Open sample product and verify URL, breadcrumb and navigation back"
+        },
+        {
+          "id": "store_catalog-03",
+          "mode": "read",
+          "expected": "Test no results, long names and filter reset"
+        }
+      ]
+    },
+    {
+      "id": "store_product",
+      "name": "Shopper product detail",
+      "cases": [
+        {
+          "id": "store_product-01",
+          "mode": "read",
+          "expected": "Test gallery, tabs, specifications, related items, price and stock labels"
+        },
+        {
+          "id": "store_product-02",
+          "mode": "fixture",
+          "expected": "Test selectable variations and invalid quantities on test product"
+        },
+        {
+          "id": "store_product-03",
+          "mode": "fixture",
+          "expected": "Verify drafts/trash not visible on public storefront"
+        }
+      ]
+    },
+    {
+      "id": "store_cart",
+      "name": "Shopper cart",
+      "cases": [
+        {
+          "id": "store_cart-01",
+          "mode": "fixture",
+          "expected": "Add a purchasable fixture product, change quantity, remove and verify totals"
+        },
+        {
+          "id": "store_cart-02",
+          "mode": "fixture",
+          "expected": "Check stock limits, empty cart and persistence"
+        },
+        {
+          "id": "store_cart-03",
+          "mode": "sandbox",
+          "expected": "Apply invalid, expired and valid test coupons and verify totals"
+        }
+      ]
+    },
+    {
+      "id": "store_checkout",
+      "name": "Shopper checkout",
+      "cases": [
+        {
+          "id": "store_checkout-01",
+          "mode": "sandbox",
+          "expected": "Test address validation, shipping, tax, discounts and final totals"
+        },
+        {
+          "id": "store_checkout-02",
+          "mode": "sandbox",
+          "expected": "Test guest/account checkout and sandbox success/failure; no actual charges"
+        },
+        {
+          "id": "store_checkout-03",
+          "mode": "sandbox",
+          "expected": "Verify confirmation, inventory and invoice consistency"
+        }
+      ]
+    },
+    {
+      "id": "store_account",
+      "name": "Shopper account",
+      "cases": [
+        {
+          "id": "store_account-01",
+          "mode": "sandbox",
+          "expected": "Register/login test user with fake OTP provider; verify logout"
+        },
+        {
+          "id": "store_account-02",
+          "mode": "fixture",
+          "expected": "Test synthetic profile, address CRUD, order history and wishlist"
+        },
+        {
+          "id": "store_account-03",
+          "mode": "fixture",
+          "expected": "Test return request against own synthetic order"
+        }
+      ]
+    },
+    {
+      "id": "store_content",
+      "name": "Shopper content pages",
+      "cases": [
+        {
+          "id": "store_content-01",
+          "mode": "read",
+          "expected": "Verify links, about/contact/FAQ/policies if present and missing-page response"
+        },
+        {
+          "id": "store_content-02",
+          "mode": "fixture",
+          "expected": "Verify test page preview versus publication on isolated clone"
+        }
+      ]
+    },
+    {
+      "id": "store_ui",
+      "name": "Shopper visual and accessibility",
+      "cases": [
+        {
+          "id": "store_ui-01",
+          "mode": "read",
+          "expected": "Measure icons, typography, layout, overflow, touch targets, focus, RTL in seven viewports"
+        },
+        {
+          "id": "store_ui-02",
+          "mode": "read",
+          "expected": "Inspect all reachable menus, dialogs, disabled/loading/error states"
+        },
+        {
+          "id": "store_ui-03",
+          "mode": "read",
+          "expected": "Measure timings and runtime errors; record candidate defects with exact evidence"
+        }
+      ]
     }
   ]
 }
