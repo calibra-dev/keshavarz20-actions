@@ -1,12 +1,14 @@
 {
   "schema_version": "1",
   "engine_version": 19,
-  "canonical_intent_id": "question-intent-d7d541f20cccd9c7",
-  "product_id": 140878,
-  "family": "fertilizer",
-  "intent": "soil",
-  "scenario_dimensions": {},
-  "potential_article_gap": false,
+  "canonical_intent_id": "question-intent-f48cefd6785a7d4c",
+  "product_id": 142030,
+  "family": "pesticide",
+  "intent": "total_cost",
+  "scenario_dimensions": {
+    "crop": "تره"
+  },
+  "potential_article_gap": true,
   "potential_hub_gap": false,
   "compatibility_gap": false,
   "evidence_classification": "synthetic_editorial_question_generator_not_customer_evidence",
