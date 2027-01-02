@@ -907,3 +907,11 @@
   - google_generative_ai: external_report_required
   - bing_ai_performance: external_report_required
 
+## 2027-01-02T09:34:52.455952+00:00
+- Status: PARTIAL_BLOCKED_EXTERNAL_INTEGRATIONS
+- Baseline: phase10-ops/baseline-20261001.json
+- Public checks: 0/5 HTTP 200
+- External measurement blockers: 2
+  - google_generative_ai: external_report_required
+  - bing_ai_performance: external_report_required
+

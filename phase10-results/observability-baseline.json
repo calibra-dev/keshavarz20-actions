@@ -1,8 +1,8 @@
 {
   "phase": 10,
   "title": "Measurement & Observability",
-  "status": "PASS_GUARDED_EXTERNAL_REPORT_GAPS",
-  "generated_at_utc": "2027-01-01T10:08:53.088458+00:00",
+  "status": "PARTIAL_BLOCKED_EXTERNAL_INTEGRATIONS",
+  "generated_at_utc": "2027-01-02T09:34:52.455952+00:00",
   "baseline_input": "phase10-ops/baseline-20261001.json",
   "source_status": {
     "gsc_search": "connected",
@@ -19,43 +19,28 @@
   "public_live_checks": [
     {
       "url": "https://keshavarz20.com/",
-      "status": 200,
-      "final_url": "https://keshavarz20.com/",
-      "elapsed_ms": 3556.9,
-      "cache": "hit",
-      "cache_control": null
+      "error": "ConnectTimeout",
+      "message": "HTTPSConnectionPool(host='keshavarz20.com', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='keshavarz20.com', port=443) at 0x7f096b7fa090>, 'Connection to keshavarz20.com timed out. (connect"
     },
     {
       "url": "https://keshavarz20.com/robots.txt",
-      "status": 200,
-      "final_url": "https://keshavarz20.com/robots.txt",
-      "elapsed_ms": 2488.9,
-      "cache": null,
-      "cache_control": null
+      "error": "ConnectTimeout",
+      "message": "HTTPSConnectionPool(host='keshavarz20.com', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='keshavarz20.com', port=443) at 0x7f096afdd220>, 'Connection to keshavarz20.com timed out"
     },
     {
       "url": "https://keshavarz20.com/irrigation-filter-selector/",
-      "status": 200,
-      "final_url": "https://keshavarz20.com/irrigation-filter-selector/",
-      "elapsed_ms": 1196.2,
-      "cache": "hit",
-      "cache_control": null
+      "error": "ConnectTimeout",
+      "message": "HTTPSConnectionPool(host='keshavarz20.com', port=443): Max retries exceeded with url: /irrigation-filter-selector/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='keshavarz20.com', port=443) at 0x7f096cbe4c80>, 'Connection to keshavar"
     },
     {
       "url": "https://keshavarz20.com/polyethylene-pipe-size-flow-pressure-guide/",
-      "status": 200,
-      "final_url": "https://keshavarz20.com/polyethylene-pipe-size-flow-pressure-guide/",
-      "elapsed_ms": 3703.2,
-      "cache": "hit",
-      "cache_control": null
+      "error": "ConnectTimeout",
+      "message": "HTTPSConnectionPool(host='keshavarz20.com', port=443): Max retries exceeded with url: /polyethylene-pipe-size-flow-pressure-guide/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='keshavarz20.com', port=443) at 0x7f096afdce60>, 'Connec"
     },
     {
       "url": "https://keshavarz20.com/irrigation-fittings-compatibility-selector/",
-      "status": 200,
-      "final_url": "https://keshavarz20.com/irrigation-fittings-compatibility-selector/",
-      "elapsed_ms": 2951.5,
-      "cache": "hit",
-      "cache_control": null
+      "error": "ConnectTimeout",
+      "message": "HTTPSConnectionPool(host='keshavarz20.com', port=443): Max retries exceeded with url: /irrigation-fittings-compatibility-selector/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='keshavarz20.com', port=443) at 0x7f096afdd940>, 'Connec"
     }
   ],
   "blocking_sources": [
@@ -72,7 +57,33 @@
       "guarded_external": true
     }
   ],
-  "public_failures": [],
+  "public_failures": [
+    {
+      "url": "https://keshavarz20.com/",
+      "error": "ConnectTimeout",
+      "message": "HTTPSConnectionPool(host='keshavarz20.com', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='keshavarz20.com', port=443) at 0x7f096b7fa090>, 'Connection to keshavarz20.com timed out. (connect"
+    },
+    {
+      "url": "https://keshavarz20.com/robots.txt",
+      "error": "ConnectTimeout",
+      "message": "HTTPSConnectionPool(host='keshavarz20.com', port=443): Max retries exceeded with url: /robots.txt (Caused by ConnectTimeoutError(<HTTPSConnection(host='keshavarz20.com', port=443) at 0x7f096afdd220>, 'Connection to keshavarz20.com timed out"
+    },
+    {
+      "url": "https://keshavarz20.com/irrigation-filter-selector/",
+      "error": "ConnectTimeout",
+      "message": "HTTPSConnectionPool(host='keshavarz20.com', port=443): Max retries exceeded with url: /irrigation-filter-selector/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='keshavarz20.com', port=443) at 0x7f096cbe4c80>, 'Connection to keshavar"
+    },
+    {
+      "url": "https://keshavarz20.com/polyethylene-pipe-size-flow-pressure-guide/",
+      "error": "ConnectTimeout",
+      "message": "HTTPSConnectionPool(host='keshavarz20.com', port=443): Max retries exceeded with url: /polyethylene-pipe-size-flow-pressure-guide/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='keshavarz20.com', port=443) at 0x7f096afdce60>, 'Connec"
+    },
+    {
+      "url": "https://keshavarz20.com/irrigation-fittings-compatibility-selector/",
+      "error": "ConnectTimeout",
+      "message": "HTTPSConnectionPool(host='keshavarz20.com', port=443): Max retries exceeded with url: /irrigation-fittings-compatibility-selector/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='keshavarz20.com', port=443) at 0x7f096afdd940>, 'Connec"
+    }
+  ],
   "cadence": {
     "public_live_checks": "daily via GitHub Actions",
     "gsc_search_baseline": "weekly connected export/read",
